@@ -1,0 +1,19 @@
+{
+  "schema": "physics-plot-formats/index@1",
+  "updated": "2026-12-09",
+  "formats": [
+    {
+      "id": "band-structure",
+      "title_zh": "电子能带图",
+      "title_en": "Electronic band structure",
+      "quantity": "E(k)",
+      "figure_type": "single-panel line plot, one per pressure",
+      "engines": ["origin-mcp"],
+      "status": "stable",
+      "version": "1.0.0",
+      "entry": "formats/band-structure/SKILL.md",
+      "style": "formats/band-structure/style.json",
+      "preview": "formats/band-structure/assets/preview.png"
+    }
+  ]
+}
