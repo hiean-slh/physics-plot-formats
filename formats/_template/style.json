@@ -1,0 +1,18 @@
+{
+  "id": "<format-id>",
+  "version": "0.1.0",
+  "engine": "origin-mcp",
+  "page_cm": { "width": 20.0, "height": 15.0 },
+  "layer_pct": { "left": 16.5, "top": 8.0, "width": 80.5, "height": 76.0 },
+  "font": { "family": "Times New Roman", "origin_index": 250 },
+  "font_pt": { "tick": 25, "axis_title": 26, "annotation": 24, "panel_label": 26, "value": 22 },
+  "spine_pt": 4,
+  "tick": { "direction": "in", "length_pt": 6, "minor": 0 },
+  "line": { "color": "#006BAC", "width_pt": 2.5 },
+  "reference_line": { "color": "#8C8C8C", "width_pt": 0.5, "style": "dash" },
+  "grid": { "major_type": 1, "color": "#D9D9D9", "width_pt": 0.5 },
+  "axes": { "x": { "from": 0, "to": 1, "increment": 0.2 }, "y": { "from": 0, "to": 1, "increment": 0.2 } },
+  "panel_label": { "template": "( %s ) %s", "position": "outside top-left" },
+  "export": { "png_width_px": 2400, "pdf": true, "svg_for_font_check": true },
+  "naming": { "pattern": "<quantity>_<condition>.<ext>" }
+}
