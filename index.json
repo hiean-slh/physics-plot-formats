@@ -23,7 +23,7 @@
       "figure_type": "single-panel line plot, one or two pressures",
       "engines": ["origin-mcp"],
       "status": "stable",
-      "version": "1.0.0",
+      "version": "1.2.0",
       "entry": "formats/phonon-dispersion/SKILL.md",
       "style": "formats/phonon-dispersion/style.json",
       "preview": "formats/phonon-dispersion/assets/preview.png"
