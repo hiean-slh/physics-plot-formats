@@ -1,83 +1,75 @@
 {
   "schema": "physics-plot-formats/phonon-dispersion@1",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "id": "phonon-dispersion",
-  "page_cm": [
-    16,
-    12
-  ],
+  "calibrated_on": "0-3GPa_phonon_dispersion.opju (2026-08-25), 15 branches x 2 pressures",
+  "page_cm": [29.53, 18.6],
   "layer_pct": {
-    "left": 14,
-    "top": 8,
-    "width": 82,
-    "height": 80
+    "left": 23.0,
+    "top": 6.01,
+    "width": 71.0,
+    "height": 83.16
   },
   "unit": "THz",
   "unit_alt": "meV",
   "meV_per_THz": 4.135667,
   "axes": {
     "x": {
-      "pad": 0,
-      "increment": 1
+      "mode": "distance",
+      "increment": 0.05,
+      "labels": "text-on-grid"
     },
     "y": {
       "from": 0,
-      "to": 10.8,
+      "to": 10,
       "increment": 2,
       "title": "Frequency (THz)"
     }
   },
   "path": {
-    "labels": [
-      "Γ",
-      "M",
-      "K",
-      "Γ",
-      "A",
-      "L",
-      "H",
-      "A"
-    ],
-    "label_y_pct": -0.075
+    "labels": ["Γ", "M", "K", "Γ", "A", "L", "H", "A"]
   },
   "grid": {
-    "major_type": 1
+    "show_x": 1,
+    "show_y": 0,
+    "major_type": 6,
+    "width": 3,
+    "color": "#A6A6A6"
   },
   "tick": {
     "length_pt": 6,
-    "mask": 1
+    "mask": 1,
+    "minor": 1
   },
-  "spine_pt": 4,
+  "spine_pt": 5,
   "font": {
-    "origin_index": 250
+    "origin_index": 248
   },
   "font_pt": {
-    "tick": 20,
-    "axis_title": 24,
-    "node_label": 22,
-    "legend": 18
+    "tick": 45,
+    "axis_title": 46,
+    "legend": 45,
+    "node_label": 45
   },
   "series_single": {
-    "color": "#006BAC",
-    "width_pt": 0.8,
-    "style": 0
+    "color": "#E37921",
+    "width_index": 5,
+    "line_type": 1
   },
   "series_compare": [
     {
-      "label": "0 GPa",
-      "color": "#F08228",
-      "width_pt": 1,
-      "style": 0
+      "color": "#E37921",
+      "width_index": 5,
+      "line_type": 1
     },
     {
-      "label": "3 GPa",
       "color": "#006BAC",
-      "width_pt": 1.2,
-      "style": 1
+      "width_index": 5,
+      "line_type": 6
     }
   ],
   "export": {
-    "png_width_px": 2400,
+    "png_width_px": 3489,
     "pdf": true
   },
   "qa": {
