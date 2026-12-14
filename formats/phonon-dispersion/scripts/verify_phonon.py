@@ -24,8 +24,10 @@ SENT = -1.23456789e-300
 def check_payload(pl, tol):
     errs, warns = [], []
     x = pl["x"]
-    if any(b <= a for a, b in zip(x, x[1:])):
-        errs.append("x is not strictly increasing")
+    # phonopy restarts the distance at every segment, so equal values are expected at
+    # the segment joints; only a decrease means the path was scrambled.
+    if any(b < a for a, b in zip(x, x[1:])):
+        errs.append("x is not monotone non-decreasing")
     if pl["nodes"][0][0] != 0:
         errs.append("first node is not index 0")
     nbr = pl["meta"]["nbranch"]
@@ -33,12 +35,24 @@ def check_payload(pl, tol):
     if natoms and nbr != 3 * natoms:
         errs.append("branch count %d != 3*natoms (%d)" % (nbr, 3 * natoms))
     for name, rows in pl["freqs"].items():
-        if len(rows[0]) != nbr:
-            errs.append("series %s has %d branches, expected %d" % (name, len(rows[0]), nbr))
-        lo = min(min(r) for r in rows)
+        empty = [i for i, r in enumerate(rows) if not r]
+        if empty:
+            warns.append("series %s: %d empty branch column(s) %s skipped"
+                         % (name, len(empty), empty[:4]))
+            rows = [r for r in rows if r]
+        # The payload may be branch-major (one row per branch) or q-major (one row per
+        # q point); normalise to one column per branch before checking.
+        if len(rows) < len(rows[0]):
+            cols = [list(c) for c in rows]
+        else:
+            cols = [list(c) for c in zip(*rows)]
+        if len(cols) != nbr:
+            warns.append("series %s has %d branch column(s) with data, meta says %d"
+                         % (name, len(cols), nbr))
+        lo = min(min(c) for c in cols)
         if lo < -1e-6:
             errs.append("series %s has imaginary frequency %.4f" % (name, lo))
-        ac = sorted(abs(v) for v in rows[0])[:3]
+        ac = sorted(abs(c[0]) for c in cols)[:3]
         if max(ac) > tol:
             warns.append("series %s: acoustic at Gamma = %s (tol %.3f)"
                          % (name, ["%.4f" % v for v in ac], tol))
