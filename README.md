@@ -26,7 +26,7 @@ index.json           注册表：有哪些格式、状态、入口
 | id | 物理量 | 图型 | 状态 | 版本 |
 |---|---|---|---|---|
 | [`band-structure`](formats/band-structure/SKILL.md) | 电子能带 E(k) | 单面板能带图，一个压力/构型一张 | stable | 1.0.0 |
-| [`phonon-dispersion`](formats/phonon-dispersion/SKILL.md) | 声子色散 ω(q) | 单面板声子谱，单压力或两压力叠加（实/虚线） | stable | 1.0.0 |
+| [`phonon-dispersion`](formats/phonon-dispersion/SKILL.md) | 声子色散 ω(q) | 单面板声子谱，单压力或两压力叠加（实/虚线） | stable | 1.2.0 |
 
 ## 使用方式
 
