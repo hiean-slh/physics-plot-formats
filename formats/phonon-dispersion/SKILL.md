@@ -47,18 +47,28 @@ list the two series in `style.json -> series_compare`.
 
 | item | value |
 |---|---|
-| page | 16 × 12 cm |
-| layer | left 14 / top 8 / width 82 / height 80 (%) |
-| x | 0 … N−1, increment 1, native labels hidden, gridlines ON at nodes |
+| page | 29.53 × 18.6 cm requested; Origin keeps the page aspect and lands on 26.23 × 18.6 (font scale 0.888) |
+| layer | left ≥ 23 / top 6 / width 71 / height 83 (%) — the left margin must stay wide enough for a 46 pt y title |
+| x | real `distance`, grid increment 0.05, native labels hidden (1 pt), node texts on the gridlines |
 | nodes | Γ M K Γ A L H A (configurable) |
 | y | 0 … 10 THz, increment 2, title `Frequency (THz)` |
-| single | `#006BAC` 0.8 pt |
-| compare | `#F08228` solid + `#006BAC` dashed, legend top-right |
-| frame | four sides 4 pt equal |
-| ticks | inward (mask 1), 6 pt, no minor |
+| single | `#006BAC` width index 5 |
+| compare | `#E37921` solid (line.type 1) + `#006BAC` dashed (line.type 6), legend built from `\l(n)` |
+| frame | four sides 5 pt equal |
+| ticks | inward (mask 1), 6 pt, 1 minor |
 | font | Times New Roman = **index 250** |
-| size | tick 20 / axis title 24 / node 22 / legend 18 |
-| export | PNG 2400 px + PDF |
+| size | tick 45 / axis title 46 (capped) / node 45 / legend 45, all × 0.888 after the page rescale |
+| export | PNG 3489 px + PDF |
+
+## Changelog
+
+- **1.2.0** — recalibrated against the author's real project `0-3GPa_phonon_dispersion.opju`:
+  page 29.53×18.6 (aspect-locked to 26.23×18.6), layer left ≥ 23 %, node labels as free text on
+  the 0.05 grid, dashed comparison curves via `line.type=6`, font sizes ×0.888, y title capped at
+  46 pt. `verify_phonon.py` now accepts segment-wise `x` (equal values at joints), branch-major
+  payloads, and reports empty branch columns as warnings.
+- **1.1.0** — added the branch-major payload path and the two-pressure solid/dashed comparison.
+- **1.0.0** — first release (normalised segment x, node texts, inward ticks, TNR 250).
 
 ## Hard rules (measured, not guessed)
 
@@ -66,9 +76,25 @@ list the two series in `style.json -> series_compare`.
   Verify by exporting **SVG** and reading `font-family`, or PDF `get_fonts()`.
 - Equal frame: set `layer.x/y/x2/y2.thickness` all four; `x/y` alone only thickens bottom/left.
 - Inward ticks: `layer.x.ticks=1` (mask: 1 in, 2 out, 4 minor-in, 8 minor-out), same for x2/y2.
-- Node labels are text objects (annotate), positioned at data `(k, ymin − 0.075·range)`;
-  `origin_annotate` ignores `size`, so re-set `fsize` afterwards via COM.
-- Hide the numeric x labels with `label_font_pt = 1`, and let the node gridlines provide the guides.
+- Node labels are free text objects: `label -p <pct> 103 "<node>"; text.fsize=…` in layer
+  percent, sitting on the gridlines. Hide the numeric x labels with `label_font_pt = 1`.
+- **`text.fsize` only sticks on the first text created in a LabTalk loop** (measured: Text=40,
+  Text1..7=14). After the loop, walk `GraphObjects` whose name starts with `Text` and
+  `SetNumProp("fsize"/"font")` on each one.
+- **The x tick-label dataset route is a dead end**: `origin_write_data` turns Γ into `??`
+  and `layer.x.label.dataset$` reads back mangled; free text placed on the grid is what the
+  reference project actually uses.
+- **`yl.x` / `yl.y` are not writable** (silent no-op, exported image unchanged). The axis title
+  is placed by Origin itself: it is clipped whenever the left margin is narrower than
+  tick-label width + title height. Fix by widening the layer left to ≥ 23 % and capping the
+  title at 46 pt, not by moving the title.
+- **Page size is aspect-locked**: `origin_edit_page` changes one edge and Origin rescales the
+  other, so (29.53, 18.6) always lands on 26.23 × 18.6. Compensate: divide layer left/width by
+  `k = 26.23/29.53` and multiply every font size by `k`.
+- **Dashed curves need `line.type = 6`** on the DataPlot (`line.style` does nothing); set it
+  together with `line.width` through COM after plotting.
+- A branch column that is present but empty (a leftover in the source workbook) is dropped with
+  a warning by `verify_phonon.py`; `meta.nbranch` is then one larger than the curves drawn.
 
 ## Pitfalls
 
