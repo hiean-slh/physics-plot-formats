@@ -1,6 +1,6 @@
 {
   "schema": "physics-plot-formats/index@1",
-  "updated": "2026-12-09",
+  "updated": "2026-12-14",
   "formats": [
     {
       "id": "band-structure",
@@ -14,6 +14,19 @@
       "entry": "formats/band-structure/SKILL.md",
       "style": "formats/band-structure/style.json",
       "preview": "formats/band-structure/assets/preview.png"
+    },
+    {
+      "id": "phonon-dispersion",
+      "title_zh": "声子色散图",
+      "title_en": "Phonon dispersion",
+      "quantity": "frequency(q)",
+      "figure_type": "single-panel line plot, one or two pressures",
+      "engines": ["origin-mcp"],
+      "status": "stable",
+      "version": "1.0.0",
+      "entry": "formats/phonon-dispersion/SKILL.md",
+      "style": "formats/phonon-dispersion/style.json",
+      "preview": "formats/phonon-dispersion/assets/preview.png"
     }
   ]
 }
