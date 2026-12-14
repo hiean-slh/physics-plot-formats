@@ -1,0 +1,87 @@
+{
+  "schema": "physics-plot-formats/phonon-dispersion@1",
+  "version": "1.0.0",
+  "id": "phonon-dispersion",
+  "page_cm": [
+    16,
+    12
+  ],
+  "layer_pct": {
+    "left": 14,
+    "top": 8,
+    "width": 82,
+    "height": 80
+  },
+  "unit": "THz",
+  "unit_alt": "meV",
+  "meV_per_THz": 4.135667,
+  "axes": {
+    "x": {
+      "pad": 0,
+      "increment": 1
+    },
+    "y": {
+      "from": 0,
+      "to": 10.8,
+      "increment": 2,
+      "title": "Frequency (THz)"
+    }
+  },
+  "path": {
+    "labels": [
+      "Γ",
+      "M",
+      "K",
+      "Γ",
+      "A",
+      "L",
+      "H",
+      "A"
+    ],
+    "label_y_pct": -0.075
+  },
+  "grid": {
+    "major_type": 1
+  },
+  "tick": {
+    "length_pt": 6,
+    "mask": 1
+  },
+  "spine_pt": 4,
+  "font": {
+    "origin_index": 250
+  },
+  "font_pt": {
+    "tick": 20,
+    "axis_title": 24,
+    "node_label": 22,
+    "legend": 18
+  },
+  "series_single": {
+    "color": "#006BAC",
+    "width_pt": 0.8,
+    "style": 0
+  },
+  "series_compare": [
+    {
+      "label": "0 GPa",
+      "color": "#F08228",
+      "width_pt": 1,
+      "style": 0
+    },
+    {
+      "label": "3 GPa",
+      "color": "#006BAC",
+      "width_pt": 1.2,
+      "style": 1
+    }
+  ],
+  "export": {
+    "png_width_px": 2400,
+    "pdf": true
+  },
+  "qa": {
+    "acoustic_at_gamma": 3,
+    "tol_THz": 0.05
+  }
+}
